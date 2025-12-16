@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Перетворення поля введення</title>
+    <style>
+        #container input, #container button {
+            margin: 5px 0;
+            padding: 5px;
+        }
+        #fio {
+            margin-top: 10px;
+            font-weight: bold;
+            color: darkblue;
+        }
+    </style>
+    <script>
+        function transformField() {
+            const container = document.getElementById("container");
+
+            // Видаляємо текстове поле
+            container.innerHTML = "";
+
+            // Створюємо кнопку
+            const button = document.createElement("button");
+            button.textContent = "Натисни мене";
+            button.onclick = function() {
+                alert("Кнопка натиснута!");
+            };
+
+            // Створюємо поле для завантаження файлу
+            const fileInput = document.createElement("input");
+            fileInput.type = "file";
+
+            // Створюємо елемент для ФІО
+            const fio = document.createElement("p");
+            fio.id = "fio";
+            fio.textContent = "Трохимук Юлія";
+
+            // Додаємо елементи на сторінку
+            container.appendChild(button);
+            container.appendChild(fileInput);
+            container.appendChild(fio);
+        }
+    </script>
+</head>
+<body>
+    <div id="container">
+        <input type="text" placeholder="Наведіть на мене мишу" onmouseover="transformField()">
+    </div>
+</body>
+</html>
